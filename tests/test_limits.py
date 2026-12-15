@@ -33,8 +33,8 @@ def doc(tmp_path):
     return str(path)
 
 
-def test_the_limit_is_sixteen_thousand_384():
-    assert MAX_UNKNOWNS == 16_384
+def test_the_limit_is_512():
+    assert MAX_UNKNOWNS == 512
 
 
 def test_solve_at_the_limit_is_allowed(fake_bin, doc, monkeypatch):
@@ -52,8 +52,9 @@ def test_solve_above_the_limit_raises_academic_limit(fake_bin, doc, monkeypatch)
     assert exc.value.kind == "academic_limit"
     assert exc.value.op == "solve"
     # The message must name the limit and the edition that lifts it.
-    assert "学术版上限 16384" in str(exc.value)
-    assert "商业版请用商业二进制/客户端" in str(exc.value)
+    assert "免费公开版上限 512" in str(exc.value)
+    assert "4096" in str(exc.value)
+    assert "鼎拓商业授权" in str(exc.value)
     assert str(MAX_UNKNOWNS + 1) in str(exc.value)
 
 

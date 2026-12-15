@@ -35,13 +35,16 @@ from typing import Any, Optional, Sequence
 from .binary import engine_version, find_binary
 from .errors import EsmlError, EsmlProtocolError, EsmlTimeout
 
-#: The academic edition's hard limit: the engine refuses to flatten a model
-#: with more unknowns than this.  The commercial edition has no such limit.
-MAX_UNKNOWNS = 16_384
+#: The free public edition's hard limit: the engine refuses to flatten a model
+#: with more unknowns than this.  Verified academic (.edu.cn) licenses lift the
+#: cap to 4,096; commercial licenses (Shenzhen Dingtuo Zhikong) have no limit.
+MAX_UNKNOWNS = 512
+MAX_UNKNOWNS_ACADEMIC = 4_096
 
 #: Message used whenever the client has to refuse an oversized model.
 ACADEMIC_LIMIT_MESSAGE = (
-    f"学术版上限 {MAX_UNKNOWNS}，商业版请用商业二进制/客户端"
+    f"免费公开版上限 {MAX_UNKNOWNS}（实名高校学术许可上限 {MAX_UNKNOWNS_ACADEMIC}），"
+    f"商业版请使用鼎拓商业授权二进制/客户端"
 )
 
 
